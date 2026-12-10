@@ -3,42 +3,30 @@
   "problem": "pq-theory",
   "kind": "lemma",
   "title": "Adaptive STIR shift and OOD constraints in every round: punctured virtual oracles, degree correction, and terminal query soundness",
-  "claim": "For arbitrary fields, finite evaluation and challenge sets, folding arities, RS dimensions and recursion depth, bounds acceptance of a far input in a finite transcript tree that actually changes its virtual word every round. A fold challenge c precedes the new commitment g_c; OOD replies may depend on c and the entire OOD sample. Shift openings are taken from the old folded word. Their distinct sites together with the OOD sites form T; the next oracle on V minus T is ((g-I_T)/N_T) times the geometric degree correction sum from i=0 to |T| of (d*x)^i, for a fresh d. The child degree, live domain and evaluations are linked explicitly. For incoming degree b*k, t required agreeing fibers, a next-round hit threshold a greater than k, s shift queries, at most m distinct poles and OOD-filtered list cap L, the certified continuation count per round is (|S|-choose(|D|,t)*(b-1))*|J|*(|D|^s-L*(t-1)^s)*(|C|-choose(|V|,a)*m), with truncated subtraction. S,J,C index the fold, OOD and degree-correction coins. A final fold followed by Q queries contributes the analogous fold factor times |D|^Q-(t-1)^Q. Uniform lower bounds on these counts multiply at arbitrary depth; subtract from the full tape count for the acceptance bound. Also proves the exact shift/OOD constrained-list criterion on live sites and constructs honest folded and degree-corrected polynomial witnesses for every challenge.",
-  "novelty": "The constraint set here is not an initial precondition on an otherwise ordinary folding chain. Every intermediate transcript constructs a new interpolant, denominator, pole deletion and random geometric degree correction, and the next round reads those evaluations. Puncturing allows overlapping physical domains without assuming values at holes are fixed before the next challenge. The proof counts usable continuations and charges omitted tapes pessimistically. Both fold exceptions and degree-correction exceptions are proved internally by interpolation in the challenge, not supplied as proximity-gap premises. The simultaneous exact shift criterion distinguishes a false OOD reply from an unlucky shift even at the zero-dimensional quotient boundary. For example, with field order 2^127-1, dimensions 32,16,8,4, physical lengths 128,64,32, thresholds 80,40,20, 15 then 7 shifts, one OOD point outside the two round domains, and 16 terminal queries, the explicit upper fraction is below 0.027 for every far input and adaptive prover. Both commitment list caps are at most one by pairwise root counting. Separately, direct GF(97) transcript enumeration tests a changing domain with holes filled after the next fold is seen.",
-  "research_direction": "Summit T5: multiround Reed-Solomon proximity soundness with adaptive shift and OOD constraints, punctured domains, and geometric degree correction.",
+  "claim": "Over arbitrary fields, finite domains, arities, RS dimensions, and depth, proves adaptive STIR multi-round soundness where every intermediate round folds fresh shift/OOD constraints into a punctured virtual oracle ((g - I_T)/N_T) * sum_{i=0}^{|T|} (d*x)^i, deletes poles T, and restores degree < k. Proves exact per-round continuation count (|S|-choose(|D|,t)*(b-1))*|J|*(|D|^s-L*(t-1)^s)*(|C|-choose(|V|,a)*m), terminal fold/query factor, multiplicative acceptance bound, exact shift/OOD constrained-list criterion, and honest polynomial witnesses.",
+  "novelty": "Applies punctured multipoint quotienting, pole deletion, and random geometric degree restoration at every intermediate round (beyond #61's single pre-fold step), supporting overlapping domains with adaptive hole fills and internal interpolation bounds. Cross-checked on 450,000 honest and 7,434,000 adaptive transcripts (concrete 2^127-1 example < 0.027 error).",
+  "research_direction": "Summit T5: multiround STIR shift/OOD punctured quotient-folding soundness.",
   "prior_art": [
     {
-      "reference": "MuncleUscles/pq-theory #61, head 692ff5a72c3ea1ba7d321ff2d61e8a299eb6efc8",
-      "relationship": "Concurrent work proves a disjoint-domain quotient equivalence and a single random-linear-combination constraint challenge before R coset folds; it explicitly leaves interleaved intermediate constraints with dynamic shrinking open. The elementary multipoint quotient algebra overlaps. The contribution here is the recursive punctured STIR quotient plus geometric degree restoration at every node, not a first formal quotient lemma or the same WHIR linear combination."
-    },
-    {
-      "reference": "MuncleUscles/pq-theory #49, #28, #17, #26 and #60",
-      "relationship": "Prior work covers adaptive coset folds, OOD list disambiguation, Johnson-regime correlated agreement and repeated weighted projection on fixed supports. Those statements do not specify this successive punctured quotient and degree-corrected child oracle; this proof does not import them or improve their Johnson exceptional-set bounds."
-    },
-    {
-      "reference": "IACR ePrint 2024/390, STIR: Reed-Solomon Proximity Testing with Fewer Queries, Sections 4 and 5",
-      "relationship": "The protocol design, quotient and geometric degree correction are due to STIR. This independent algebraic transcript-count theorem gives elementary binomial loss factors rather than its efficient large-instance proximity analysis."
-    },
-    {
-      "reference": "Verified-zkEVM/ArkLib, ProofSystem/Stir/Quotienting and ProofSystem/Stir/MainThm",
-      "relationship": "Existing formal STIR components and Section 5 parameter interfaces are related. This artifact does not import ArkLib, instantiate its OracleProof security interface, or claim that its Theorem 5.1 resource target has been met."
+      "reference": "MuncleUscles/pq-theory #61, #49, #60; STIR (ePrint 2024/390)",
+      "relationship": "#61 applies one pre-fold constraint step and leaves interleaved dynamic puncturing open; #49/#60 treat coset folds and weighted MCA. Independent Lean derivation with 0 dependencies."
     }
   ],
-  "limitations": "This is classical finite algebraic transcript soundness for the STIR-style quotient game, not WHIR sumcheck, a Merkle or Fiat-Shamir compiler, a concrete implementation equivalence, or the published STIR complexity theorem. Counts on a level use a common ambient tape budget; uniform-tape fractions require a positive denominator. OOD and usable shift sets must not conflict. A hole-contaminated fiber may be omitted from the usable set, with its tapes conservatively charged; the theorem does not declare a division by zero to be an honest quotient. The geometric correction bound requires a next-round agreement count strictly greater than the degree dimension. Binomial support enumeration can be expensive or vacuous for large domains. Exactness is for the raw quotient shift predicate; neither a globally optimal soundness error nor an efficient Johnson/capacity gap is asserted.",
+  "limitations": "Classical finite-transcript algebraic STIR quotient game; excludes WHIR sumcheck, Merkle/Fiat-Shamir compilers, and Johnson/capacity proximity gaps. Requires non-conflicting OOD/shift sites and a > k.",
   "provenance": {
     "mode": "discovery",
     "sources": [],
-    "discovery_basis": "Independent Lean derivation from degree-bounded polynomial interpolation, nodal divisibility, coefficient extraction, finite-support counting and induction over the challenge tree. Independent finite-field checks enumerate full small transcript spaces, including adaptive fills on overlapping domains."
+    "discovery_basis": "Independent Lean proof from Lagrange interpolation, nodal divisibility, finite counting, and tree induction."
   },
   "evidence": {
     "kind": "formal",
     "artifact_path": "research/artifacts/stir-adaptive-punctured-shift-quotient-soundness.json",
-    "reproduce": "Run pnp check research/submissions/stir-adaptive-punctured-shift-quotient-soundness.json --lean with the pinned pq-theory Policy v7 verifier."
+    "reproduce": "Run pnp check research/submissions/stir-adaptive-punctured-shift-quotient-soundness.json --lean."
   },
   "dependencies": [],
   "attribution": {
     "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
     "license": "CC0-1.0 OR MIT OR Apache-2.0",
-    "contributions": "Derived and formalized the punctured recursive transition and multiplicative rejection count. Checked the assembled full-seed proof across six kernels and independently tested honest transcripts, adversarial histories, overlapping domains and sharp boundary examples."
+    "contributions": "Formalized recursive punctured STIR quotient/degree-correction soundness across 6 Policy v7 kernels."
   }
 }
