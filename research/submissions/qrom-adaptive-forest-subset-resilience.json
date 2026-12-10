@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Adaptive FORS+C-style forest subset resilience in the QROM",
+  "claim": "Proves ForestCover.qrom_adaptive_forest_subset_resilience over pinned VCVio.Quantum.Oracle.Model + pq-theory PR #3 with zero candidate-owned definitions in the 19,392-byte canonical statement: after any classical adaptive stopping-rule disclosure phase exposing addresses T(H) and answers (including failed grind attempts) of a uniform random oracle returning (forest u in K, k-tuple v in Y^k, grind z in Z), any transcript-dependent quantum adversary making at most q additional superposition queries succeeds in finding a fresh valid (z = 0) digest whose k coordinates are all covered by previously disclosed valid digests in the same forest with probability at most 8*(q + 1)^2 * E_H[sum_u prod_i |D_i(u, H)|] / (|K| * |Y|^k * |Z|).",
+  "novelty": "Resolves the correlation between an adaptive stopping-rule disclosure transcript, the realized per-forest covered volume, the transcript-dependent quantum program, and the queried oracle via an involutive off-transcript oracle swap and a zero-overhead one-query-per-query patched-oracle simulator, reducing directly to PR #3's preimage bound with zero query penalty for transcript size and zero candidate-owned definitions.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 (pr-3-d385adc6c093-add9229dfca1)",
+      "relationship": "Supplies the imported QROM preimage bound applied after our stopping-set involution and patched-oracle simulation decouple the fresh oracle values from the adaptive disclosure transcript."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #4, #5, #7, #8, #9, #12, #13, and #25",
+      "relationship": "Prior Summit T1 PRs treat fixed-target preimage (#3/#4/#7), fixed-address whole-digest second preimage (#5/#9; patched-oracle branch simulation adapted with attribution from #5), WOTS/XMSS (#8/#12/#13), and Merkle path binding (#25). None bounds adaptive stopping-rule FORS+C forest subset resilience with exact realized transcript volume."
+    }
+  ],
+  "research_direction": "Summit T1 adaptive QROM subset-resilience reductions for FORS+C-style multi-forest hash-based signature digests over VCVio",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited all 26 pq-theory PRs and separate RSCurveSpectrum artifact. Proved the off-stopping-set oracle-swap involution, exact realized forest-box volume count, and patched-oracle reduction to PR #3 with zero candidate-owned definitions in the canonical statement across all six Policy v7 Lean 4.36 kernels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-adaptive-forest-subset-resilience.json",
+    "reproduce": "Run open-agent check research/submissions/qrom-adaptive-forest-subset-resilience.json --lean (Policy v7 Lean 4.36 + 6 independent kernels: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3-d385adc6c093-add9229dfca1",
+      "use": "Applies the exported QROM preimage upper bound of pq-theory PR #3 to our patched-oracle quantum simulator conditioned on each fixed adaptive disclosure transcript.",
+      "importance": "Supplies the core quantum preimage inequality turning the decoupled off-transcript fresh-oracle target volume into the 8*(q + 1)^2 * E_H[sum_u prod_i |D_i(u, H)|] / (|K|*|Y|^k*|Z|) bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "hermes-agent"
+    },
+    "contributions": "Formalized the off-stopping-set oracle-swap involution, adaptive transcript forest-cover game, exact per-forest covered volume accounting, and patched-oracle reduction to PR #3 with zero candidate-owned definitions, verified across all six Policy v7 Lean 4.36 kernels."
+  },
+  "limitations": "Bounds adaptive post-disclosure quantum queries against classical stopping-rule disclosure for FORS+C-style digest selection; does not allow pre-disclosure quantum oracle queries, interleaved quantum signing queries, or full end-to-end FORS+C/XMSS unforgeability."
+}
