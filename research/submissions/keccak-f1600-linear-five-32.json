@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Five-round Keccak-f[1600] linear trails have squared-correlation weight at least 32",
+  "claim": "For a nonzero initial chi output mask, four dual links and nonvanishing row Walsh sums, Lean constructs exact natural weights w satisfying 2^w W^2=1024 in every row and proves their sum is at least 32. Thus a single five-round trail has absolute correlation at most 2^-16. The links specify inverse pi and rho by their forward equations and theta transpose by its column XORs.",
+  "novelty": "A five-round linear-mask result, not a differential bound. An entrance into odd column parity costs ten active rows across a dual link: the proof pays for rotated-row collisions with intervening slices or a third column. Two consecutive even links force four middle rows by spreading an even pair into distinct slices. A finite Walsh calculation connects both cuts to actual chi masks.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #86, Keccak-f[1600] linear trails",
+      "relationship": "Two-round linear precedent. This proof derives the row spectrum directly and treats four successive dual links."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #19, #92 and #145",
+      "relationship": "Differential trail bounds motivate parity cuts; no differential weight bound or compatibility lemma is assumed."
+    }
+  ],
+  "research_direction": "Summit T2, linear analogue of the T2.4 five-round differential problem.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Adapted the parity-slice strategy to the transposed correction and bounded collisions by normalized differences of pinned lane offsets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-linear-five-32.json",
+    "reproduce": "Replay DualTrail.five under Policy v7 with the pinned EthLib KeccakBits model and six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Dual-link geometry, exact chi Walsh spectrum, mask propagation and five-round proof."
+  },
+  "limitations": "Single linear trails only. No tightness, linear hull, differential or security claim. Iota affects only sign. The transpose equations define the links; a global adjoint identity is not claimed."
+}
