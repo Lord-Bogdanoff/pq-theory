@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.4: Four-round Keccak-f[1600] differential trails have weight at least 39",
+  "claim": "Every compatible four-round trail in the pinned EthLib KeccakBits model with nonzero initial difference has exact chi restriction weight at least 39. The three link witnesses and their round indices are independently quantified.",
+  "novelty": "Improves the merged four-round floor of 36. A light final kernel cut forces four, not two, live predecessor rows. Outside the kernel, the 32-weight suffix and the 21-weight last edge force the first output onto one slice. Three orbitals then force two identical rows, allowing a small rectangle certificate; the single- and double-orbital cases use strengthened quiet-bit checks.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #54",
+      "relationship": "Four-round floor of 36, normalized endpoint shapes, disjoint decoders and quiet-support transfer used here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #92",
+      "relationship": "Exact three-round floor of 32; used at both ends, bridging the two checked row-weight presentations."
+    }
+  ],
+  "research_direction": "Summit T2.4: unconditional four-round differential trail weight bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "An endpoint row-count refinement and a two-row rectangle reduction close the remaining sub-39 cases. All finite inequalities are checked by kernel reduction against EthLib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-four-round-weight-39.json",
+    "reproduce": "Replay the artifact with its pinned dependency closure under Policy v7."
+  },
+  "dependencies": [
+    {
+      "id": "pr-54-4aca405a289e-3e3413dff83b",
+      "use": "Discharge all weights below 36 and reuse normalized cut and quiet-support geometry.",
+      "importance": "Supplies the endpoint classification, decoder charges and semantic transfer."
+    },
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "Apply the exact 32-weight lower bound to each overlapping three-round window.",
+      "importance": "Forces both outer round weights to be at most six in a sub-39 trail."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "New threshold proof and bit-model bridge; credited cut and row tools remain pinned proof dependencies."
+  },
+  "limitations": "Lower bound only, not optimality. Bounds individual differential trails, not endpoint differentials or a concrete hash attack."
+}
