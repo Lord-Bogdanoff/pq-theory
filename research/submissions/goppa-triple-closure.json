@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Sharp radius-three lists and both equality classes for arbitrary binary degree-one Goppa supports",
+  "claim": "Use reciprocal locator coordinates A in a characteristic-two field: for g=X-b the coordinate x represents b+1/x. Binary words are subsets, the check is sum zero and distance is symmetric difference size. For every n=|A|>=4 and received word r, put s=sum(r), B=A union {0}. The complete radius-three list has size L with 6L<=n(n+1). Equality holds iff s is outside B and adjoining s makes B additively closed. Every such completion is attained by a weight-two center. When s belongs to B the sharper 3L<=choose(n,2)+3 holds with equality iff B is additively closed. Thus removing zero and one nonzero point from any finite additive subgroup of size at least eight gives global attainment; removing just zero gives inner attainment.",
+  "novelty": "The theorem inverts saturation for arbitrary shortenings, not just the full Hamming weight distribution. Padding even error sets by zero turns four weights into singleton and triple fibers. Their pair shadows exclude the syndrome, and saturation forces additive closure. The proof also constructs a received word for each extremal missing syndrome.",
+  "prior_art": [
+    {
+      "reference": "List-decoding of binary Goppa codes up to the binary Johnson bound, arXiv:1012.3439",
+      "relationship": "Algorithmic Johnson decoding is distinct from exact radius-three occupancies and equality classification at degree one."
+    },
+    {
+      "reference": "Classical Steiner triple packing bound",
+      "relationship": "Pair counting gives the numerical ceiling; the inverse conditions concern the actual check columns and center."
+    }
+  ],
+  "research_direction": "Summit T5: arbitrary-center list decoding beyond unique correction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean proof. Checked the supplied track digest and a limited literature search; no claim of historical priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/goppa-triple-closure.json",
+    "reproduce": "Replay Locator.sharp with the pinned full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Developed and formalized the packing and inverse theorem.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Degree one in check coordinates only; not higher degrees or a decoding algorithm."
+}
