@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Distinct-target QROM measure-and-reprogram with collision-free schedules",
+  "claim": "The always-programmed VCVio additive-oracle state is exactly a signed sum of online measure-and-reprogram branches. For k distinct target addresses and q queries, let N count assignments of each target to output or to a distinct query with a before/after write. For independent uniform original and replacement tables and a uniform admissible schedule, real acceptance mass is at most N^2 times simulated mass. N is positive and strictly below (2q+1)^k when q>0 and k>1.",
+  "novelty": "Eliminates every conflicting query schedule at the state-vector level before Cauchy-Schwarz. A projection cannot select two distinct addresses in one query. The proof retains arbitrary finite coherent workspace, any additive answer group and a table-dependent final linear test. An involution swaps both tables at the target addresses to recover the real oracle average.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2003.05207",
+      "relationship": "Lemma 4 and Theorem 6 use the (2q+1)^(2k) loss; Remark 5 observes conflicting query branches vanish. Here an exact signed expansion removes them before Cauchy-Schwarz and proves the smaller N^2 loss."
+    },
+    {
+      "reference": "pq-theory #88 and A3",
+      "relationship": "Exact compressed relation readout and fixed-target search do not install a fresh value at an address selected by measuring a query."
+    }
+  ],
+  "research_direction": "Summit T1.4: a reusable QROM lemma for reprogramming several hash addresses selected by query measurements.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent Lean derivation of the pruned signed expansion, finite table-swap and averaged bound; no external formal proof code."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-distinct-measure-and-reprogram.json",
+    "reproduce": "Replay the selected theorem and artifact under the pinned Policy v7 stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proof design, Lean formalization and local six-kernel replay."
+  },
+  "limitations": "Fixed-register coherent circuits with a verifier-selected output branch. No general interactive runtime translation, optimal loss claim, or concrete hash security claim."
+}
