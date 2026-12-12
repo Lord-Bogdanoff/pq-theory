@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Prescribed exceptional challenges for k-to-one RS folding with far inputs and maximal off-set distance",
+  "claim": "Let k,m be positive over a finite field and Y the kth-power image of D, with every fiber of size k and |Y|>m. Fold by evaluating each degree-<k fiber interpolant at a. For any input outside RS(D,km), fewer than k distinct challenges can give membership in RS(Y,m). Conversely every S of size <k occurs exactly: f(x)=x^(km) product_{s in S}(x-s) has unique local interpolants, agrees with each input codeword on at most km+|S|<|D| sites, and outside S every folded codeword comparison has at most m hits.",
+  "novelty": "The upper bound uses standard interpolation. The matching construction specifies all exceptional identities, not just their number, and simultaneously bounds input agreement and every nonexceptional fold's agreement. Taking |S|=k-1 attains the cap. The fiber equations certify that these are folds of one actual input.",
+  "prior_art": [
+    {
+      "reference": "pq-theory: t5-rs-coset-folding-multiround-iopp-soundness",
+      "relationship": "Related coset-folding proximity and multiround results. This result isolates inverse realization of exact membership sets with simultaneous agreement guarantees."
+    },
+    {
+      "reference": "Mathlib.LinearAlgebra.Lagrange",
+      "relationship": "Uses polynomial uniqueness, nodal products and the Lagrange basis for reconstruction."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon folding exception spectra",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the witness by multiplying the first excluded monomial by a prescribed nodal product. Comparison limited to the supplied local digest and library; no priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mw7-th-fri-fold.json",
+    "reproduce": "Replay CosetSpectrum.sharp under the pinned Lean 4.36 policy v7 audit and six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation, Lean formalization and verification of the sharp bound and explicit family."
+  },
+  "limitations": "One exact-membership fold. No upper bound for positive output error radius, arbitrary prescribed input distance, or adaptive multiround acceptance."
+}
