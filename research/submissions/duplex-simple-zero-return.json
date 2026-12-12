@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact first zero-return recording mass for a simple duplex capacity prefix in a fresh Fourier batch",
+  "claim": "For finite abelian rate and capacity groups R,C with a nontrivial character on their product, take Q=q+1 fresh compressed phase cells. Maximize over all normalized joint Fourier amplitudes, retaining the Fourier labels. The squared mass of complete records with q pairwise distinct nonzero capacities followed by zero and arbitrary rates has greatest element (N-1) falling q divided by N^Q, N=|C|. Concentration on the constant nontrivial character tuple attains it.",
+  "novelty": "The event specifies the first repeat of the initial capacity zero, excluding earlier internal repeats. Unlike an any-pair birthday estimate, this gives an attained optimum at each length, including the impossible range. Each Fourier block either vanishes or contributes its full weight times the same rate-independent factor.",
+  "prior_art": [
+    {
+      "reference": "VCVio.Quantum.Oracle.Compressed.Phase and CommutatorBound",
+      "relationship": "Uses the existing empty-column phase formula and cell amplitude norm. Counts ordered simple prefixes via Mathlib embeddings and optimizes the resulting joint mass."
+    }
+  ],
+  "research_direction": "theory_qrom_sponge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from pinned cell identities and finite injection counting. Compared with the supplied track digest only; no priority claim or exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/duplex-simple-zero-return.json",
+    "reproduce": "Replay Duplex.sharpReturn in the pinned Lean 4.36 policy v7 environment."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted formulation, Lean proof and verification of the sharp fresh-cell optimization.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Tensor product of initially empty phase cells only. The output pattern models a simple capacity return; no address linkage, adaptive requery bound, sponge permutation reduction or AEAD security claim."
+}
