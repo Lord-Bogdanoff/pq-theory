@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Sharp distinct-seed bounds for Reed-Solomon curves with prescribed exact returns at agreement k+1",
+  "claim": "Let D,B be subsets of a finite field, n=|D|>k+1, k>0, b=|B|. For a coordinatewise polynomial curve of degree at most b+d returning to RS(D,k) on B, suppose every (k+1)-support fails to admit a degree < k decoder for at least one seed. At most b+choose(n,k+1)d distinct seeds admit agreement at least k+1. If b+d<q, the support sums are distinct and a degree at most d polynomial f takes each such sum exactly d times outside B, a curve attains the bound. Its exact returns are precisely B and its decodable seeds on each support S are B union the fiber of the sum of S.",
+  "novelty": "Counts distinct seeds rather than decoder mass. Each prescribed exact return uses a root on every support but contributes only once. The construction N_B(r)(x^(k+1)-f(r)x^k) realizes the complete support profile, including the exact return locus. For example over F11 take D={3,4,5,7}, k=2, B={0}, f(r)=r^2: the four sums are distinct nonzero squares and nine seeds qualify.",
+  "prior_art": [
+    {
+      "reference": "pq-theory: rs-sharp-pencil-list-mass",
+      "relationship": "Uses the classical nodal polynomial and subset sum mechanism, but separates prescribed common roots from distinct residual fibers for nonlinear curves."
+    },
+    {
+      "reference": "pq-theory: rs-sharp-agreement-error-support-matching",
+      "relationship": "The line result addresses sparse errors; this bound uses the first agreement level above interpolation and arbitrary curve degree."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-curve-prescribed-exact-returns.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation, Lean formalization and verification."
+  },
+  "limitations": "Attainment needs separated support sums and full fibers off B. No universal attainment on arbitrary domains or other radii is claimed.",
+  "research_direction": "Reed-Solomon correlated agreement on seed curves",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Count common interpolation roots once and prescribe all remaining roots via a polynomial pullback of the support sums."
+  }
+}
