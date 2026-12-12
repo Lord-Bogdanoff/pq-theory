@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact radius-two lists and equality for dual elliptic plane evaluation codes",
+  "claim": "Take n >= 3 distinct affine points on y^2=x^3+ax+b over any finite field. Use the dual of evaluation of 1,x,y: a radius-two decoder is an error of weight at most two with the received syndrome (t,p,q), giving codeword w-e. Count partners j of each i for which (p,q)-tP_i=c(P_j-P_i) with c neither zero nor t. Twice the list size is the sum of partner counts plus two if (p,q)=tP_k for some k. The sharp bound is n, with equality iff every point has two partners. For every slope m partitioning the support into parallel triples we construct a center with syndrome (0,1,m) attaining n.",
+  "novelty": "The exact census handles finite and infinite syndrome directions, including a syndrome on a check column. In that case an unavailable partner lowers the local bound to one. Parallel triples give distance three, hence radius two exceeds unique decoding. The proof derives the intersection bound from the cubic rather than assuming a packing property.",
+  "prior_art": [
+    {
+      "reference": "Classical syndrome decoding and the plane cubic line-intersection bound",
+      "relationship": "These supply the geometric interpretation, not a claim of new decoding machinery. The formal result combines the exact multiplicities, exceptional correction, equality and attainment."
+    }
+  ],
+  "research_direction": "Summit T5: beyond-unique list decoding of algebraic geometry codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by fixing one endpoint of a two-error support and eliminating its coefficient. Checked the supplied track digest, not an exhaustive literature search; no priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/elliptic-dual-partner-census.json",
+    "reproduce": "Replay the formal Lean artifact with the pinned full Lean verifier for Main.cubicLists."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Derived the counting identity and formalized the bound and construction in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Dual evaluation, radius two only. Attainment needs suitable supports; not every puncturing admits a parallel triple partition."
+}
