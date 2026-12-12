@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Sharp n exceptional challenges at radius two for four-check Reed-Solomon pencils",
+  "claim": "Let D be any n=k+4 distinct elements of a finite field. If u and v cannot both be decoded by degree < k polynomials outside one common set of at most two errors, then at most n distinct z have u+zv within two errors of RS(D,k). When 3 divides n and D consists of n distinct nonzero nth roots of unity, u(x)=x^(k+2), v(x)=x^(k+1) have no such joint decoding and the successful challenges are exactly -D.",
+  "novelty": "Counts distinct seeds at agreement k+2, not list mass at k+1. If three padded error pairs share a coordinate, their union has size at most four, so their decoders lie on one pencil. A repeated pair or three different leaves then forces a joint decoding. Thus each position carries at most two seed incidences. The attaining pencil uses the quadratic complementary factor of a cubic difference.",
+  "prior_art": [
+    {
+      "reference": "rs-sharp-agreement-error-support-matching",
+      "relationship": "The t+1 matching bound concerns a different distance regime. Here error pairs can meet and the cap grows with length at fixed radius."
+    },
+    {
+      "reference": "rs-redundancy-three-exact-radius-two",
+      "relationship": "That result studies a single list with three checks. Here four checks allow a packing argument across different challenges."
+    }
+  ],
+  "research_direction": "Reed-Solomon correlated agreement at four checks",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two-incidence cap by interpolating on the complement of three intersecting pairs. Constructed a decoder by dividing 1-t^3 X^(k+1) by X^2+tX+t^2 at seed -t."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-four-check-cubic-pencil.json",
+    "reproduce": "Run the pinned policy v7 full Lean verifier on OrbitLine.sharp in the attached bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation, Lean proof and verification of both directions."
+  },
+  "limitations": "The upper bound is uniform; attainment is not asserted for arbitrary evaluation sets or for every length. This is a single affine challenge, not an adaptive protocol bound."
+}
