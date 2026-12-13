@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "WHIR multi-sample OOD list separation: exact equality criterion and sharp two-candidate risk",
+  "claim": "For a fixed list of L distinct degree < k polynomials over a finite field, k >= 1, take s >= 1 independent uniform points in the nonempty complement U of any domain D. Put d = min(k-1, |U|). The probability some pair agrees throughout is at most choose(L,2)(d/|U|)^s. Equality holds iff each pair agrees at d points of U and these agreement sets are pairwise disjoint. Zero and the monic nodal product on a d-subset attain the two-candidate maximum.",
+  "novelty": "Beyond the standard pair union estimate, this gives a necessary and sufficient one-coordinate test for exactness at every positive repetition count. Constant tuples detect even a single shared point between two different pairs. The witness also covers saturation when the complement is small.",
+  "prior_art": [
+    {
+      "reference": "pq-theory: t5-rs-ood-disambiguation-end-to-end-iopp-soundness",
+      "relationship": "Related RS disambiguation and protocol soundness. Here the target is equality rigidity for the simultaneous pair event over repeated complement samples, not composition of IOPP rounds."
+    },
+    {
+      "reference": "WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification",
+      "relationship": "Motivates the OOD sampling step. The polynomial root and union bounds are classical."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-ood-pair-rigidity.json",
+    "reproduce": "Replay OOD.sharp with the pinned full Lean verifier and semantic audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted proof design and Lean formalization using Mathlib.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed list and uniform sampling with replacement only. No full WHIR reduction or universal attainability for L greater than two is claimed.",
+  "research_direction": "Reed-Solomon out-of-domain list separation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Count unions of Cartesian powers by deleting one pair at a time, then specialize the equality criterion to difference roots."
+  }
+}
