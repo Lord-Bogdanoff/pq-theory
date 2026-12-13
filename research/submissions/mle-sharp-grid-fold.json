@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp full-grid agreement for multilinear extensions with exact adjacent-pair folding",
+  "claim": "Over every finite field of size q and in every dimension n, the Boolean Lagrange sum satisfies the scalar base case and the adjacent-pair fold recurrence. Distinct tables agree on at most q^n-(q-1)^n field vectors. The all-true point mass and zero attain equality. For n >= 2 this count is strictly below n*q^(n-1).",
+  "novelty": "The same theorem connects the basis formula to actual table updates and computes the attained worst-case agreement. Two different first challenges giving identical folded tables would recover both original endpoints. Thus at least q-1 children retain a table difference at every live node; no separate polynomial nonvanishing premise is needed.",
+  "prior_art": [
+    {
+      "reference": "Schwartz-Zippel polynomial identity bound",
+      "relationship": "The total-degree estimate gives n*q^(n-1); the proof includes a strict numerical comparison from dimension two onward."
+    },
+    {
+      "reference": "pq-theory: rs-tensor-batching-exact-threshold",
+      "relationship": "Related tensor counting for Reed-Solomon proximity. Here the objects are scalar Boolean tables, and the event is exact equality of the two recursively evaluated extensions."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mle-sharp-grid-fold.json",
+    "reproduce": "Run the Policy v7 formal verifier on the artifact selecting CubeFold.sharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the fold identity, disagreement induction, extremal pair and strict comparison in Lean."
+  },
+  "limitations": "Counts the full field grid, not correlated samples. Adjacent pairs use the first Boolean coordinate as the low bit, not a machine array implementation.",
+  "research_direction": "Exact multilinear evaluation agreement under recursive folding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct finite-sum reindexing and affine cancellation on folded tables, with the extremal product evaluated separately."
+  }
+}
