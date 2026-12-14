@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact weighted agreement of projected multiplication with affine Reed-Muller words",
+  "claim": "Let K/k be a finite field extension, q=|K| and P:K->W a surjective k-linear map with m=|W|. Give each y-slice of K x K a natural multiplicity w(y) with maximum M. The maximum weighted agreement of P(xy) with A(x)+B(y)+c over all k-linear A,B and constants c is q*(sum(w)+(m-1)*M)/m. Equality holds iff each positive-weight slice has a hit and x->P(xy)-A(x) is surjective on every slice of weight below M. The theorem gives the exact deficit for every decoder.",
+  "novelty": "The sum of homogeneous kernel excesses over all slices is independent of A. This yields separate losses from empty affine fibers and from excess on submaximal slices. Taking A(x)=P(xa) at a heaviest slice a and B=c=0 attains the bound. For s>0 equally weighted retained slices the joint agreement fraction is 1/m+(1-1/m)/s, at every projection rank.",
+  "prior_art": [
+    {
+      "reference": "Maiorana-McFarland bent functions",
+      "relationship": "The binary scalar unpunctured case is classical. The theorem treats vector outputs over any finite base field, slice multiplicities, and all equality cases."
+    },
+    {
+      "reference": "pq-theory #166 (closed before review)",
+      "relationship": "This is the same discovery and proof, repackaged after a submission JSON formatting failure. No separate result is claimed."
+    }
+  ],
+  "research_direction": "Summit T5: joint proximity for projected multivariate words",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Double count homogeneous residual fibers, then separate the two nonnegative contributions to lost agreement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rm-weighted-multiplication-agreement.json",
+    "reproduce": "Replay PuncturedReedMuller.multiplication_agreement under Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the weighted agreement theorem."
+  },
+  "limitations": "One received-word family, affine decoders and whole-slice weights. This is not a general list bound or a random-challenge soundness theorem."
+}
